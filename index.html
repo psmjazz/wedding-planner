@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1918" media="(prefers-color-scheme: dark)">
+<title>결혼 준비 미리보기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Wedding Planner · 미리보기</p>
+    <h1>결혼 준비</h1>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="true">준비 일정</button>
+      <button role="tab" id="tab-costs" aria-controls="panel-costs" aria-selected="false">결혼 비용</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule">
+    <div class="card datebox">
+      <label for="wedding-date">결혼 날짜</label>
+      <div class="daterow">
+        <input type="date" id="wedding-date">
+        <button type="button" id="clear-date" class="ghost">지우기</button>
+      </div>
+      <p id="dday" class="dday"></p>
+      <p class="legend">⛔ 지난 시기 · 🚨 7일 이내 · ⚠️ 30일 이내</p>
+    </div>
+    <div class="progress"><div class="bar"><span id="progress-fill"></span></div><span id="progress-text"></span></div>
+    <div class="chips" id="who-filter" aria-label="담당 필터"></div>
+    <div id="schedule-list"></div>
+  </section>
+
+  <section id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" hidden>
+    <div class="chips" id="payer-filter" aria-label="비용 부담 필터"></div>
+    <div id="cost-list"></div>
+  </section>
+
+  <p id="status" class="status"></p>
+  <footer class="foot">미리보기 버전입니다. 결혼 날짜와 체크 상태는 이 기기에만 저장됩니다.</footer>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
